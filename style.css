@@ -219,3 +219,12 @@ dialog li { margin-bottom: 6px; line-height: 1.45; }
   .today { margin-top: 6px; padding: 6px 8px; }
   .today ul { font-size: 12.5px; }
 }
+
+/* невисокі екрани: менше фото, більше місця для гри */
+@media (max-height: 760px) and (min-width: 861px) {
+  .photo { height: 110px; }
+  .layout { padding-bottom: 8px; }
+  .game { max-height: calc(100vh - 90px); min-height: 0; }
+  .side { max-height: calc(100vh - 90px); overflow-y: auto; }
+}
+:root { color-scheme: only light; }
