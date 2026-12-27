@@ -184,3 +184,38 @@ dialog li { margin-bottom: 6px; line-height: 1.45; }
   .side .mini { display: block; }
   .side.open .mini { display: none; }
 }
+
+/* фото локації */
+.photo { position: relative; margin: 0; flex: 0 0 auto; height: 160px; background: var(--navy-2); overflow: hidden; }
+.photo[hidden] { display: none; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 10px; padding: 18px 12px 6px; background: linear-gradient(transparent, rgba(10, 16, 32, .75)); color: #fff;
+}
+.photo .cap { font-family: var(--serif); font-size: 15px; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.photo .credit { font-size: 11px; opacity: .85; text-align: right; }
+.photo .credit a { color: #fff; }
+
+/* закріплений розклад дня */
+.today { margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.today h3 { margin: 0 0 4px !important; }
+.today ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.today li { padding: 2px 0; }
+.today li.done { color: var(--good); }
+.today li.missed { color: var(--muted); text-decoration: line-through; }
+.today li.next { font-weight: 600; color: var(--navy); }
+.today li.next::before { content: '▸ '; color: var(--gold-2); }
+.today li.exam { color: var(--bad); }
+.today li.dl { color: var(--bad); }
+.today .light { font-size: 12.5px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+.today .light .now { background: #3b3b3b; color: #ffd36b; padding: 0 4px; border-radius: 4px; }
+.today .light s { color: var(--muted); }
+.today .curfew { font-size: 11.5px; margin-top: 2px; }
+
+@media (max-width: 860px) {
+  .photo { height: 110px; }
+  .side { position: sticky; top: 0; z-index: 5; max-height: 52vh; overflow-y: auto; border-radius: 0 0 var(--radius) var(--radius); }
+  .today { margin-top: 6px; padding: 6px 8px; }
+  .today ul { font-size: 12.5px; }
+}

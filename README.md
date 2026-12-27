@@ -46,3 +46,21 @@
 - **Рід гравця:** у текстах використовуй `g('зробив', 'зробила')`.
 
 Неофіційна фанатська гра. Усі персонажі вигадані.
+
+## Фото
+
+Фото локацій узяті з [Wikimedia Commons](https://commons.wikimedia.org/) за вільними ліцензіями й підвантажуються прямо звідти. Автор і ліцензія підписані на кожному фото в грі.
+
+| Локація | Файл | Автор | Ліцензія |
+|---|---|---|---|
+| Корпус 1 | [Kyiv-Mohyla Academy old academic building 2020.jpg](https://commons.wikimedia.org/wiki/File:Kyiv-Mohyla_Academy_old_academic_building_2020.jpg) | Anntinomy | CC BY-SA 4.0 |
+| Бібліотека | [Harvard Library of Early Ukrainian Literature in NaUKMA library.jpg](https://commons.wikimedia.org/wiki/File:Harvard_Library_of_Early_Ukrainian_Literature_in_NaUKMA_library.jpg) | Anntinomy | CC BY-SA 4.0 |
+| Їдальня | [Комплекс споруд Києво-Могилянської академії 01.jpg](https://commons.wikimedia.org/wiki/File:Комплекс_споруд_Києво-Могилянської_академії_01.jpg) | Сарапулов | CC BY-SA 4.0 |
+| Двір | [Holy spirit church sundial kyiv 2022.jpg](https://commons.wikimedia.org/wiki/File:Holy_spirit_church_sundial_kyiv_2022.jpg) | Anntinomy | CC BY-SA 4.0 |
+| Контрактова | [Kontractova square, Kyiv, Ukraine.jpg](https://commons.wikimedia.org/wiki/File:Kontractova_square,_Kyiv,_Ukraine.jpg) | Maksym Kozlenko | CC BY-SA 4.0 |
+| Харьок | [Харківське шосе, 17а.jpg](https://commons.wikimedia.org/wiki/File:Харківське_шосе,_17а.jpg) | Artemco | CC BY-SA 4.0 |
+| Супермаркет | [Супермаркет «Сильпо» в ТРЦ Rivermall в Киеве.jpg](https://commons.wikimedia.org/wiki/File:Супермаркет_«Сильпо»_в_ТРЦ_Rivermall_в_Киеве.jpg) | AnatolyPm | CC BY-SA 4.0 |
+| Пункт незламності | [Пункт Незламності.jpg](https://commons.wikimedia.org/wiki/File:Пункт_Незламності.jpg) | Bertran d Born | CC0 |
+| Метро | [Kontraktova Ploscha Metro Station Kiev 01.jpg](https://commons.wikimedia.org/wiki/File:Kontraktova_Ploscha_Metro_Station_Kiev_01.jpg) | AMY | CC BY-SA 3.0 |
+
+Фото для гуртожитку, їдальні й супермаркету ілюстративні: на них не саме ці місця, а поруч або схожі.

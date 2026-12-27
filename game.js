@@ -172,6 +172,34 @@ const LOC = {
     ],
   },
 };
+// Фото локацій: Wikimedia Commons, вільні ліцензії. Вантажаться напряму з Commons.
+const CC_BY_SA_4 = ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'];
+const PHOTOS = {
+  korpus: { f: 'Kyiv-Mohyla Academy old academic building 2020.jpg', a: 'Anntinomy', l: CC_BY_SA_4, cap: 'Староакадемічний корпус' },
+  library: { f: 'Harvard Library of Early Ukrainian Literature in NaUKMA library.jpg', a: 'Anntinomy', l: CC_BY_SA_4, cap: 'Бібліотека НаУКМА' },
+  canteen: { f: 'Комплекс споруд Києво-Могилянської академії 01.jpg', a: 'Сарапулов', l: CC_BY_SA_4, cap: 'Корпуси Академії' },
+  yard: { f: 'Holy spirit church sundial kyiv 2022.jpg', a: 'Anntinomy', l: CC_BY_SA_4, cap: 'Церква Святого Духа і сонячний годинник' },
+  kontrakt: { f: 'Kontractova square, Kyiv, Ukraine.jpg', a: 'Maksym Kozlenko', l: CC_BY_SA_4, cap: 'Поділ і Контрактова площа' },
+  dorm: { f: 'Харківське шосе, 17а.jpg', a: 'Artemco', l: CC_BY_SA_4, cap: 'Харківське шосе' },
+  shop: { f: 'Супермаркет «Сильпо» в ТРЦ Rivermall в Киеве.jpg', a: 'AnatolyPm', l: CC_BY_SA_4, cap: 'Супермаркет на лівому березі' },
+  punkt: { f: 'Пункт Незламності.jpg', a: 'Bertran d Born', l: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], cap: 'Пункт незламності' },
+  metro: { f: 'Kontraktova Ploscha Metro Station Kiev 01.jpg', a: 'AMY', l: ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'], cap: 'Станція «Контрактова площа»' },
+};
+const photoSrc = (f, w = 1280) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=' + w;
+const photoPage = (f) => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replace(/ /g, '_'));
+let shownPhoto = null;
+function renderPhoto(key) {
+  const el = $('#photo');
+  if (!el || shownPhoto === key) return;
+  shownPhoto = key;
+  const ph = PHOTOS[key];
+  if (!ph) { el.innerHTML = ''; el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<img src="${photoSrc(ph.f)}" alt="${esc(ph.cap)}" decoding="async" onerror="this.parentNode.hidden=true">
+    <figcaption><span class="cap">${esc(ph.cap)}</span><span class="credit">Фото: <a href="${photoPage(ph.f)}" target="_blank" rel="noopener">${esc(ph.a)}</a>, <a href="${ph.l[1]}" target="_blank" rel="noopener">${ph.l[0]}</a>, Wikimedia Commons</span></figcaption>`;
+}
+const METRO_EVENTS = ['metrosleep', 'metrostop', 'curfew'];
+
 const LOC_ORDER = ['korpus', 'library', 'canteen', 'yard', 'kontrakt', 'dorm', 'shop', 'punkt'];
 
 const ACH = {
@@ -1074,6 +1102,8 @@ function render() {
   $('#log').classList.toggle('hidden', !!S.over);
   renderSide();
   renderLog();
+  const q0 = S.queue[0];
+  renderPhoto(S.over ? 'korpus' : q0 && (METRO_EVENTS.includes(q0.id) || (q0.id === 'alert' && q0.p.metro)) ? 'metro' : S.loc);
   if (S.over) return renderEnding();
   const sc = $('#scene');
   let html = '';
@@ -1120,6 +1150,48 @@ function renderLog() {
 function bar(label, v, color, invert) {
   return `<div class="stat"><span>${label}</span><div class="bar"><i style="width:${Math.round(v)}%;background:${color}"></i></div><span class="n">${Math.round(v)}</span></div>`;
 }
+function todayHtml() {
+  const d = S.day, t = S.t;
+  const li = [];
+  if (d === 0) li.push('<li class="next">00:00 — запис на вибіркові в САЗі</li>');
+  const ex = EXAM_DAYS[d];
+  if (ex !== undefined) {
+    const c = C(ex);
+    const st = c.exam !== null ? (c.missed || c.nodopusk ? 'провалено' : `складено: ${c.exam}/40`) : '';
+    li.push(`<li class="${c.exam === null ? 'next exam' : 'done'}"><b>${hhmm(examStart())}</b> ІСПИТ: ${esc(c.short)} · Корпус 1${st ? ` — ${st}` : ''}</li>`);
+  }
+  const slots = todaySlots();
+  if (d >= 1 && d <= TEACHING_LAST) {
+    if (!slots.length) li.push(`<li class="muted">${dow(d) >= 5 ? 'Вихідний, пар немає' : 'Пар немає'}</li>`);
+    let nextMarked = false;
+    slots.forEach((sl, i) => {
+      const c = S.courses[sl.c];
+      if (!c) return;
+      const went = S.attended[`${d}-${i}`];
+      const missed = !went && t > sl.s + 20;
+      let cls = went ? 'done' : missed ? 'missed' : '';
+      if (!went && !missed && !nextMarked) { cls = 'next'; nextMarked = true; }
+      li.push(`<li class="${cls}"><b>${hhmm(sl.s)}</b> ${esc(c.short)} · ${sl.k === 'lec' ? 'лекція' : 'семінар'}${went ? ' ✓' : missed ? ' — пропущено' : ''}</li>`);
+    });
+  }
+  S.courses.forEach((c) => {
+    if (!c.done && !c.failed && c.due >= d && c.due - d <= 2) {
+      li.push(`<li class="dl">Дедлайн ${c.due === d ? '<b>сьогодні 23:59</b>' : c.due - d === 1 ? 'завтра' : 'післязавтра'}: ${esc(c.short)} (${Math.round(c.prog)}%)</li>`);
+    }
+  });
+  const bo = (S.blackout || []).slice().sort((a, b) => a[0] - b[0]);
+  let light = '';
+  if (bo.length) {
+    light = bo.map(([a, b]) => {
+      const txt = `${hhmm(a)}–${b >= 1440 ? '24:00' : hhmm(b)}`;
+      return t >= a && t < b ? `<b class="now">${txt}</b>` : t >= b ? `<s>${txt}</s>` : txt;
+    }).join(', ');
+  }
+  return `<div class="today"><h3>Сьогодні${d >= 1 ? ` · ${DOW[dow(d)]}` : ''}</h3><ul>${li.join('') || '<li class="muted">Нічого не заплановано</li>'}</ul>
+    <div class="light">Без світла в Харьку: ${light || 'відключень немає'}</div>
+    <div class="curfew muted">Метро — до ~00:00, комендантська 01:00–05:00</div></div>`;
+}
+
 function renderSide() {
   const f = FACULTIES[S.fac];
   const stressColor = S.stress > 75 ? '#b23a2e' : S.stress > 50 ? '#d9822b' : '#7a8c4f';
@@ -1132,6 +1204,7 @@ function renderSide() {
     else if (nx) h += `<span class="badge">Наступне відключення о ${hhmm(nx[0])}</span>`;
   }
   if (S.t >= 1350 && LOC[S.loc].zone === 'podil') h += '<span class="badge alarm">Метро скоро зачиниться</span>';
+  h += todayHtml();
   h += `<div class="mini">Енергія ${Math.round(S.energy)} · Ситість ${Math.round(S.hunger)} · Нерви ${Math.round(S.stress)} · Заряд ${Math.round(S.battery)} · ${Math.round(S.money)} грн</div>`;
   h += '<button class="toggle" type="button" id="side-toggle">Деталі ▾</button>';
   h += '<div class="collapsible">';
@@ -1249,6 +1322,7 @@ function renderEnding() {
 // ───────────────────────── старт ─────────────────────────
 function startScreen() {
   S = null;
+  renderPhoto('korpus');
   document.body.classList.add('starting');
   $('#log').classList.remove('hidden');
   $('#side').innerHTML = `<div class="who">Ласкаво просимо</div><p class="muted">Тут з’являться твої стати, курси і рюкзак.</p>
