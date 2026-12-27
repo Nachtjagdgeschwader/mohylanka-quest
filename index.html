@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Могилянка: семестр виживання — текстовий квест</title>
+  <meta name="description" content="Текстовий квест про першокурсника Києво-Могилянської академії взимку 2027-го: пари, САЗ, дедлайни, Поділ, тривоги, відключення світла, безкоштовне метро і сесія.">
+  <meta property="og:title" content="Могилянка: семестр виживання">
+  <meta property="og:description" content="Текстовий квест про першокурсника НаУКМА. Чи доживеш ти до сесії?">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314213d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23e9c46a'%3EМ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">М</span>
+      <div>
+        <h1>Могилянка</h1>
+        <div class="tagline">семестр виживання · текстовий квест</div>
+      </div>
+    </div>
+    <div class="top-btns">
+      <button id="btn-help" class="ghost" type="button">Як грати</button>
+      <button id="btn-new" class="ghost" type="button">Нова гра</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="game" aria-live="polite">
+      <div id="log" class="log"></div>
+      <div id="scene" class="scene"></div>
+    </section>
+    <aside id="side" class="side"></aside>
+  </main>
+
+  <dialog id="help">
+    <h2>Як грати</h2>
+    <p>Січень 2027-го, весняний семестр. Ти — першокурсник НаУКМА. Семестр стиснувся до двох тижнів, після них — три іспити. Мета: скласти всі три й не з’їхати з глузду.</p>
+    <ul>
+      <li><b>Дії</b> забирають час. Пари йдуть за розкладом у Корпусі 1 — приходь вчасно.</li>
+      <li><b>Бали</b> (до 60) набираєш на парах, семінарах і за письмове завдання. Менше 20 — недопуск до іспиту.</li>
+      <li><b>Іспит</b> дає до 40 балів і залежить від знань. Разом треба щонайменше 60.</li>
+      <li>Стеж за <b>енергією</b>, <b>ситістю</b>, <b>нервами</b> і <b>зарядом</b>. На лівому березі світла немає по 8–14 годин на добу: без світла в гуртожитку вчишся від батареї, а зарядитися можна в пункті незламності. У бібліотеці працює генератор.</li>
+      <li>Комендантська година — з 01:00 до 05:00, а метро зачиняється близько опівночі, тож із Подолу треба виїхати до 23:40. Проїзд у метро безкоштовний.</li>
+      <li>Цифри 1–9 на клавіатурі натискають відповідні кнопки.</li>
+    </ul>
+    <p class="muted">Гра зберігається автоматично у твоєму браузері.</p>
+    <form method="dialog"><button class="primary">Зрозуміло</button></form>
+  </dialog>
+
+  <footer class="foot">
+    Неофіційна фанатська гра. Усі персонажі вигадані, збіги з реальними викладачами випадкові (але ти їх упізнаєш).
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
