@@ -228,3 +228,12 @@ dialog li { margin-bottom: 6px; line-height: 1.45; }
   .side { max-height: calc(100vh - 90px); overflow-y: auto; }
 }
 :root { color-scheme: only light; }
+
+/* автопілот і найближчі події */
+.act.auto { background: #fbf4dd; }
+.log .auto { color: var(--ink); font-size: 14px; border-left: 3px solid var(--gold-2); padding-left: 8px; }
+.soon { margin-top: 8px; font-size: 12.5px; }
+.soon h3 { margin: 6px 0 4px !important; }
+.soon ul { list-style: none; margin: 0; padding: 0; }
+.soon li { padding: 1px 0; }
+.soon .hot { background: var(--bad); color: #fff; border-radius: 4px; padding: 0 4px; font-size: 11px; }
