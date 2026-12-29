@@ -4,7 +4,7 @@
 'use strict';
 
 // ───────────────────────── утиліти ─────────────────────────
-const SAVE_KEY = 'mohylanka-quest-v3';
+const SAVE_KEY = 'mohylanka-quest-v4';
 const $ = (s) => document.querySelector(s);
 const rnd = (a, b) => a + Math.random() * (b - a);
 const ri = (a, b) => Math.floor(rnd(a, b + 1));
@@ -25,89 +25,89 @@ const g = (m, f) => (S && S.sex === 'f' ? f : m);
 
 // ───────────────────────── дані ─────────────────────────
 const GENERAL = {
-  id: 'acwrite', name: 'Академічне письмо', short: 'Акад. письмо', teacher: 'доцентка Литвин',
+  id: 'acwrite', bld: 'k3', name: 'Академічне письмо', short: 'Акад. письмо', teacher: 'доцентка Литвин',
   task: 'есе на 2000 слів', diff: 0.95,
   topics: ['різницю між цитатою і плагіатом', 'чому «в рамках» — не аргумент', 'структуру есею: вступ, теза, біль, висновок', 'як шукати джерела, а не перший лінк у пошуковику'],
 };
 
 const FACULTIES = {
   fi: {
-    short: 'ФІ', name: 'Факультет інформатики',
+    dean: 'k1', short: 'ФІ', name: 'Факультет інформатики',
     blurb: 'Ти вже знаєш, що таке граф. Ще не знаєш, що таке сон.',
     bonusText: '+15 знань з профільного, +10 нервів',
     bonus: { majorKnow: 15, stress: 10 },
-    major: { id: 'discrete', name: 'Дискретна математика', short: 'Дискретка', teacher: 'доцент Кривенко', task: 'домашка з теорії графів', diff: 1.2,
+    major: { id: 'discrete', bld: 'k1', name: 'Дискретна математика', short: 'Дискретка', teacher: 'доцент Кривенко', task: 'домашка з теорії графів', diff: 1.2,
       topics: ['графи, дерева і чому твоє життя — не ейлерів цикл', 'булеві функції', 'комбінаторику: скількома способами можна запізнитися на пару', 'відношення еквівалентності'] },
-    major2: { id: 'prog', name: 'Основи програмування', short: 'Програмування', teacher: 'викладач Бойко', task: 'консольна гра на Python', diff: 1.1,
+    major2: { id: 'prog', bld: 'k1', name: 'Основи програмування', short: 'Програмування', teacher: 'викладач Бойко', task: 'консольна гра на Python', diff: 1.1,
       topics: ['цикли й умови', 'рекурсію (щоб зрозуміти рекурсію, треба зрозуміти рекурсію)', 'як не писати весь код в одному файлі', 'налагодження о третій ночі'] },
   },
   fen: {
-    short: 'ФЕН', name: 'Факультет економічних наук',
+    dean: 'k6', short: 'ФЕН', name: 'Факультет економічних наук',
     blurb: 'Альтернативну вартість цієї пари вже пораховано.',
     bonusText: '+800 грн стартового капіталу',
     bonus: { money: 800 },
-    major: { id: 'micro', name: 'Мікроекономіка', short: 'Мікроекономіка', teacher: 'професорка Дяченко', task: 'кейс про ринок шаурми на Подолі', diff: 1.05,
+    major: { id: 'micro', bld: 'k6', name: 'Мікроекономіка', short: 'Мікроекономіка', teacher: 'професорка Дяченко', task: 'кейс про ринок шаурми на Подолі', diff: 1.05,
       topics: ['попит і пропозицію на каву по 70', 'альтернативну вартість сну', 'еластичність маминого бюджету', 'ринкову рівновагу в черзі до їдальні'] },
-    major2: { id: 'calc', name: 'Вища математика', short: 'Вишмат', teacher: 'доцентка Ковальчук', task: 'розрахункова робота з похідних', diff: 1.2,
+    major2: { id: 'calc', bld: 'k6', name: 'Вища математика', short: 'Вишмат', teacher: 'доцентка Ковальчук', task: 'розрахункова робота з похідних', diff: 1.2,
       topics: ['границі', 'похідні й чому вони потрібні економістам', 'оптимізацію прибутку кав’ярні', 'інтеграли без паніки'] },
   },
   fgn: {
-    short: 'ФГН', name: 'Факультет гуманітарних наук',
+    dean: 'k1', short: 'ФГН', name: 'Факультет гуманітарних наук',
     blurb: 'Маєш три томи Сковороди і жодної ідеї, де будеш жити після випуску.',
     bonusText: '+10 репутації, −5 нервів',
     bonus: { rep: 10, stress: -5 },
-    major: { id: 'littheory', name: 'Вступ до літературознавства', short: 'Літзнавство', teacher: 'доцент Савчук', task: 'аналіз вірша Сковороди', diff: 1.0,
+    major: { id: 'littheory', bld: 'k3', name: 'Вступ до літературознавства', short: 'Літзнавство', teacher: 'доцент Савчук', task: 'аналіз вірша Сковороди', diff: 1.0,
       topics: ['мотив саду в бароко', 'ліричного героя і чому він знову страждає', 'інтертекстуальність у мемах', 'різницю між автором і оповідачем'] },
-    major2: { id: 'oldlit', name: 'Давня українська література', short: 'Давня літ.', teacher: 'професорка Вдовиченко', task: 'есе про «Повість минулих літ»', diff: 1.05,
+    major2: { id: 'oldlit', bld: 'k1', name: 'Давня українська література', short: 'Давня літ.', teacher: 'професорка Вдовиченко', task: 'есе про «Повість минулих літ»', diff: 1.05,
       topics: ['літописи', 'полемічну літературу', 'Києво-Могилянську колегію як літературний центр', 'бароко і Сковороду'] },
   },
   fsnst: {
-    short: 'ФСНСТ', name: 'Факультет соціальних наук і соціальних технологій',
+    dean: 'k4', short: 'ФСНСТ', name: 'Факультет соціальних наук і соціальних технологій',
     blurb: 'Опитування в чаті курсу вже запущено. Відповіли троє.',
     bonusText: '+15 репутації',
     bonus: { rep: 15 },
-    major: { id: 'socio', name: 'Вступ до соціології', short: 'Соціологія', teacher: 'доцентка Мельник', task: 'міні-дослідження «Чому в чаті всі мовчать»', diff: 1.0,
+    major: { id: 'socio', bld: 'k4', name: 'Вступ до соціології', short: 'Соціологія', teacher: 'доцентка Мельник', task: 'міні-дослідження «Чому в чаті всі мовчать»', diff: 1.0,
       topics: ['соціальні ролі на прикладі старости групи', 'репрезентативну вибірку (опитування в сторіз — не вона)', 'Дюркгейма й аномію в гуртожитку', 'якісні методи: інтерв’ю з сусідом'] },
-    major2: { id: 'polit', name: 'Вступ до політології', short: 'Політологія', teacher: 'доцент Лисенко', task: 'аналітична записка про місцеве самоврядування', diff: 1.0,
+    major2: { id: 'polit', bld: 'k4', name: 'Вступ до політології', short: 'Політологія', teacher: 'доцент Лисенко', task: 'аналітична записка про місцеве самоврядування', diff: 1.0,
       topics: ['політичні режими', 'громадянське суспільство', 'вибори та партії', 'політичну культуру'] },
   },
   fpvn: {
-    short: 'ФПвН', name: 'Факультет правничих наук',
+    dean: 'k4', short: 'ФПвН', name: 'Факультет правничих наук',
     blurb: 'Уже знаєш, що незнання закону не звільняє від відповідальності. А від пар?',
     bonusText: '+10 знань з профільного, +300 грн',
     bonus: { majorKnow: 10, money: 300 },
-    major: { id: 'tdp', name: 'Теорія держави і права', short: 'ТДП', teacher: 'професор Гончар', task: 'реферат про верховенство права', diff: 1.1,
+    major: { id: 'tdp', bld: 'k4', name: 'Теорія держави і права', short: 'ТДП', teacher: 'професор Гончар', task: 'реферат про верховенство права', diff: 1.1,
       topics: ['ознаки держави', 'джерела права', 'верховенство права vs «так склалося»', 'правосвідомість першокурсника'] },
-    major2: { id: 'roman', name: 'Римське право', short: 'Римське право', teacher: 'професор Мазур', task: 'розв’язання казусів', diff: 1.1,
+    major2: { id: 'roman', bld: 'k9', name: 'Римське право', short: 'Римське право', teacher: 'професор Мазур', task: 'розв’язання казусів', diff: 1.1,
       topics: ['речове право', 'зобов’язання', 'спадкування по-римськи', 'чому юристи досі цитують латинською'] },
   },
   fprn: {
-    short: 'ФПрН', name: 'Факультет природничих наук',
+    dean: 'k2', short: 'ФПрН', name: 'Факультет природничих наук',
     blurb: 'Знаєш формулу кофеїну напам’ять. І це не випадково.',
     bonusText: '+10 знань з профільного, кава діє сильніше',
     bonus: { majorKnow: 10, chem: true },
-    major: { id: 'chem', name: 'Загальна хімія', short: 'Хімія', teacher: 'доцентка Руденко', task: 'звіт з лабораторної', diff: 1.15,
+    major: { id: 'chem', bld: 'k2', name: 'Загальна хімія', short: 'Хімія', teacher: 'доцентка Руденко', task: 'звіт з лабораторної', diff: 1.15,
       topics: ['будову атома', 'хімічні зв’язки (міцніші за твої зв’язки з одногрупниками)', 'окисно-відновні реакції', 'кофеїн як органічну сполуку і стиль життя'] },
-    major2: { id: 'cellbio', name: 'Біологія клітини', short: 'Біологія клітини', teacher: 'доцент Гаврилюк', task: 'звіт з мікроскопії', diff: 1.1,
+    major2: { id: 'cellbio', bld: 'k2', name: 'Біологія клітини', short: 'Біологія клітини', teacher: 'доцент Гаврилюк', task: 'звіт з мікроскопії', diff: 1.1,
       topics: ['мембрани', 'мітохондрії — енергетичні станції клітини', 'поділ клітини', 'мікроскоп і терпіння'] },
   },
 };
 
 const ENGLISH = {
-  id: 'eng', name: 'Англійська мова', short: 'Англійська', teacher: 'викладачка Мартинюк', task: 'презентація англійською', diff: 0.95,
+  id: 'eng', bld: 'k7', name: 'Англійська мова', short: 'Англійська', teacher: 'викладачка Мартинюк', task: 'презентація англійською', diff: 0.95,
   topics: ['academic vocabulary', 'як не казати «I am agree»', 'small talk без паніки', 'present perfect, якого не буває в українській'],
 };
 
 const ELECTIVES = [
-  { id: 'latin', name: 'Латинська мова', short: 'Латина', teacher: 'викладач Гладун', task: 'переклад з Цицерона', diff: 1.15, pop: 1,
+  { id: 'latin', bld: 'k3', name: 'Латинська мова', short: 'Латина', teacher: 'викладач Гладун', task: 'переклад з Цицерона', diff: 1.15, pop: 1,
     topics: ['відмінювання, якого боялися навіть римляни', 'крилаті вислови для інстаграму', 'чому «alma mater» — це про тебе'] },
-  { id: 'cinema', name: 'Історія українського кіно', short: 'Укр. кіно', teacher: 'доцент Остапчук', task: 'рецензія на фільм', diff: 0.85, pop: 5,
+  { id: 'cinema', bld: 'k9', name: 'Історія українського кіно', short: 'Укр. кіно', teacher: 'доцент Остапчук', task: 'рецензія на фільм', diff: 0.85, pop: 5,
     topics: ['поетичне кіно', 'чому всі плачуть на «Тінях забутих предків»', 'монтаж як спосіб мислення'] },
-  { id: 'logic', name: 'Логіка', short: 'Логіка', teacher: 'професор Бондар', task: 'задачі на силогізми', diff: 1.0, pop: 3,
+  { id: 'logic', bld: 'k1', name: 'Логіка', short: 'Логіка', teacher: 'професор Бондар', task: 'задачі на силогізми', diff: 1.0, pop: 3,
     topics: ['силогізми', 'логічні хиби в коментарях', 'закон виключеного третього'] },
-  { id: 'python', name: 'Python для всіх', short: 'Python', teacher: 'викладач Марко Ткач', task: 'бот для чату курсу', diff: 1.05, pop: 4,
+  { id: 'python', bld: 'k1', name: 'Python для всіх', short: 'Python', teacher: 'викладач Марко Ткач', task: 'бот для чату курсу', diff: 1.05, pop: 4,
     topics: ['змінні й цикли', 'чому відступи важливі (як і в житті)', 'функції та рекурсію'] },
-  { id: 'psy', name: 'Психологія повсякдення', short: 'Психологія', teacher: 'доцентка Яворська', task: 'щоденник спостережень', diff: 0.9, pop: 5,
+  { id: 'psy', bld: 'k8', name: 'Психологія повсякдення', short: 'Психологія', teacher: 'доцентка Яворська', task: 'щоденник спостережень', diff: 0.9, pop: 5,
     topics: ['прокрастинацію як захисний механізм', 'синдром самозванця у першокурсників', 'стрес і копінг'] },
 ];
 
@@ -151,9 +151,9 @@ const isSelfStudy = (d) => d >= SELF_STUDY[0] && d <= SELF_STUDY[1];
 const isTeachingDay = (d) => d >= 1 && d <= TEACHING_LAST && !isSelfStudy(d) && dow(d) < 5;
 const SPECIAL = {
   1: 'Перший день весняного семестру.',
-  [CONCERT_DAY]: 'Сьогодні о 18:00 — благодійний концерт в актовій залі (двір Академії).',
+  [CONCERT_DAY]: 'Сьогодні о 18:00 — благодійний концерт у великій залі Культурно-мистецького центру (вхід через двір Академії).',
   43: 'Тиждень контрольних! На першому семінарі з кожного курсу — контрольна.',
-  [SELF_STUDY[0]]: 'Тиждень самостійної роботи: пар немає. Можна перескласти пропущені контрольні в Корпусі 1.',
+  [SELF_STUDY[0]]: 'Тиждень самостійної роботи: пар немає. Пропущені контрольні можна перескласти — у корпусі, де йде курс.',
   [SAZ_DAYS[0]]: 'Відкрився запис на вибіркові на наступний навчальний рік (до 26 березня).',
   [SK_DAY]: 'Вибори до Студентського колегіуму (16:00–19:00, двір).',
   [FREE_RIDE_LAST + 1]: 'Безкоштовний проїзд закінчився: метро знову платне.',
@@ -176,14 +176,31 @@ const LOC = {
       'Біля кас — ціла стіна енергетиків. Вона дивиться на тебе. Ти дивишся на неї.',
     ],
   },
-  korpus: {
-    name: 'Корпус 1 (Староакадемічний)', zone: 'podil', open: [480, 1200],
-    desc: [
-      'Староакадемічний корпус. Стіни, що бачили гетьманів, тепер бачать твоє запізнення.',
-      'У коридорі хтось голосно шукає аудиторію, якої, здається, не існує.',
-      'Біля розкладу юрба першокурсників намагається зрозуміти, що таке «кредити ЄКТС».',
-    ],
-  },
+  // Навчальні корпуси НаУКМА на Подолі. Хто де вчиться — за розподілом аудиторій університету (2026):
+  // ФІ — корпус 1; ФГН — 3 і 1; ФПрН — 2 (лабораторії); ФЕН — 6; ФСНСТ — 4; ФПвН — 4 і 9;
+  // англійська — 7; психологія (ФОЗ) — 8. Староакадемічний корпус для пар бакалаврів майже не використовують.
+  k1: { building: true, num: 1, name: 'Корпус 1 (Новий академічний)', zone: 'podil', open: [480, 1200],
+    desc: ['Новий академічний корпус з мозаїкою на фронтоні. Тут факультети інформатики й гуманітарних наук: у коридорі одночасно сперечаються про алгоритми і бароко.',
+      'Біля розкладу юрба першокурсників намагається зрозуміти, що таке «кредити ЄКТС».'] },
+  k2: { building: true, num: 2, name: 'Корпус 2 (Іллінська)', zone: 'podil', open: [480, 1200],
+    desc: ['Корпус природничого факультету: лабораторії, мікроскопи, запах реактивів і білих халатів.',
+      'У коридорі хтось обережно несе чашку Петрі так, ніби це святиня.'] },
+  k3: { building: true, num: 3, name: 'Корпус 3 («Круглий»)', zone: 'podil', open: [480, 1200],
+    desc: ['«Круглий» корпус із колонами на Контрактову площу. Тут більшість пар гуманітаріїв — і найкрасивіші сходи Академії.',
+      'У коридорі хтось голосно шукає аудиторію, якої, здається, не існує.'] },
+  k4: { building: true, num: 4, name: 'Корпус 4 (Іллінська, 9)', zone: 'podil', open: [480, 1200],
+    desc: ['Корпус правників і соціологів. Тут же бізнес-школа, відділ роботи зі студентами й Американська бібліотека Китастого.',
+      'Правники в піджаках сперечаються про казус, соціологи роздають анкети. Ти мовчки йдеш на пару.'] },
+  k6: { building: true, num: 6, name: 'Корпус 6 (Волоська, 10)', zone: 'podil', open: [480, 1200],
+    desc: ['Корпус економістів: у коридорі обговорюють інфляцію, курс гривні й чому кава знову подорожчала.',
+      'На дошці оголошень — стажування в банках, кейс-чемпіонати й загублена рукавичка.'] },
+  k7: { building: true, num: 7, name: 'Корпус 7 (Волоська, 12/4)', zone: 'podil', open: [480, 1200],
+    desc: ['Корпус мовників: тут англійська і ресурсний центр, де всі плакати — англійською.',
+      'Хтось у коридорі репетирує презентацію: «So, ehm… as you can see on this slide…»'] },
+  k8: { building: true, num: 8, name: 'Корпус 8', zone: 'podil', open: [480, 1200],
+    desc: ['Корпус трохи осторонь від інших: психологи, громадське здоров’я і спокійна тиша.'] },
+  k9: { building: true, num: 9, name: 'Корпус 9', zone: 'podil', open: [480, 1200],
+    desc: ['Старовинний корпус XVIII століття з товстими стінами: кінозал, підготовчі курси й аудиторії, де взимку завжди прохолодно.'] },
   library: {
     name: 'Бібліотека НаУКМА', zone: 'podil', open: [540, 1260],
     desc: [
@@ -204,6 +221,7 @@ const LOC = {
     name: 'Двір Академії', zone: 'podil', open: [420, 1320],
     desc: [
       'Сонячний годинник біля церкви Святого Духа натякає, що тобі вже давно треба бути деінде.',
+      'Староакадемічний корпус, де колись училися гетьмани, стоїть на реставрації. Пари бакалаврів тут майже не бувають — тільки екскурсії й фото для інстаграму.',
       'Під деревами першокурсники обговорюють, хто що взяв на САЗі.',
       'Студорганізації роздають листівки зі швидкістю промоутерів на Хрещатику.',
     ],
@@ -239,8 +257,10 @@ function weatherLine(loc) {
 
 const CC_BY_SA_4 = ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'];
 const PHOTOS = {
-  korpus: { f: 'Kyiv-Mohyla Academy old academic building 2020.jpg', a: 'Anntinomy', l: CC_BY_SA_4, cap: 'Староакадемічний корпус' },
-  library: { f: 'Harvard Library of Early Ukrainian Literature in NaUKMA library.jpg', a: 'Anntinomy', l: CC_BY_SA_4, cap: 'Бібліотека НаУКМА' },
+  k1: { f: '!mohyla N1 01.JPG', a: 'Thez', l: CC_BY_SA_4, cap: 'Корпус 1 — новий академічний' },
+  k3: { f: 'Academy in Kiev.JPG', a: 'Роман Днепр', l: ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'], cap: 'Корпус 3 — «круглий»' },
+  old: { f: 'Kyiv-Mohyla Academy old academic building 2020.jpg', a: 'Anntinomy', l: CC_BY_SA_4, cap: 'Староакадемічний корпус' },
+  library: { f: 'Kyiv-Mohyla Academy reading hall.jpg', a: 'Anntinomy', l: CC_BY_SA_4, cap: 'Читальна зала бібліотеки НаУКМА' },
   canteen: { f: 'Комплекс споруд Києво-Могилянської академії 01.jpg', a: 'Сарапулов', l: CC_BY_SA_4, cap: 'Корпуси Академії' },
   yard: { f: 'Holy spirit church sundial kyiv 2022.jpg', a: 'Anntinomy', l: CC_BY_SA_4, cap: 'Церква Святого Духа і сонячний годинник' },
   kontrakt: { f: 'Kontractova square, Kyiv, Ukraine.jpg', a: 'Maksym Kozlenko', l: CC_BY_SA_4, cap: 'Поділ і Контрактова площа' },
@@ -264,7 +284,17 @@ function renderPhoto(key) {
 }
 const METRO_EVENTS = ['metrosleep', 'metrostop', 'curfew'];
 
-const LOC_ORDER = ['korpus', 'library', 'canteen', 'yard', 'kontrakt', 'dorm', 'shop', 'punkt'];
+const LOC_ORDER = ['library', 'canteen', 'yard', 'kontrakt', 'dorm', 'shop', 'punkt'];
+const isBuilding = (loc) => !!(LOC[loc] && LOC[loc].building);
+const bldOf = (c) => (c && c.bld) || 'k3';
+const bldShort = (b) => `К${LOC[b].num}`;
+const bldIn = (b) => `у корпусі ${LOC[b].num}`;
+// корпуси, які треба гравцеві: де його пари + деканат
+function myBuildings() {
+  const set = new Set(S.courses.map(bldOf));
+  set.add(FACULTIES[S.fac].dean);
+  return [...set].sort((a, b) => LOC[a].num - LOC[b].num);
+}
 
 const ACH = {
   saz: 'Переможець САЗу',
@@ -309,7 +339,7 @@ function newState(name, facKey) {
   return st;
 }
 function mkCourse(d, due) {
-  return { id: d.id, name: d.name, short: d.short, teacher: d.teacher, task: d.task, topics: d.topics, diff: d.diff,
+  return { id: d.id, bld: d.bld || 'k3', name: d.name, short: d.short, teacher: d.teacher, task: d.task, topics: d.topics, diff: d.diff,
     know: 0, pts: 0, mid: null, midMissed: false, tp: 0, prog: 0, done: false, failed: false, due, exam: null, missed: false, nodopusk: false, shp: false };
 }
 // Бали за семестр (до 60): участь на парах (до 25) + контрольна (до 15) + письмове завдання (до 20).
@@ -473,10 +503,10 @@ function brief() {
     log(`Уночі була тривога. Ви з Тарасом і пледом сиділи в коридорі за правилом двох стін, поки не дали відбій.${fx({ energy: -15, stress: 5 })}`, S.auto ? 'sys' : 'info');
   }
   const ex = EXAM_DAYS[d];
-  if (ex !== undefined) log(`Сьогодні іспит: <b>${esc(S.courses[ex].name)}</b>, о 10:00 у Корпусі 1. Не проспи!`, 'bad');
+  if (ex !== undefined) log(`Сьогодні іспит: <b>${esc(S.courses[ex].name)}</b>, о 10:00 ${bldIn(bldOf(S.courses[ex]))}. Не проспи!`, 'bad');
   if (isTeachingDay(d)) {
     const slots = todaySlots().filter((s) => S.courses[s.c]);
-    log('Пари сьогодні: ' + slots.map((s) => `${hhmm(s.s)} ${esc(S.courses[s.c].short)} (${s.k === 'lec' ? 'лекція' : 'семінар'})`).join(', ') + '.', 'sys');
+    log('Пари сьогодні: ' + slots.map((s) => `${hhmm(s.s)} ${esc(S.courses[s.c].short)} (${s.k === 'lec' ? 'лекція' : 'семінар'}, ${bldShort(bldOf(S.courses[s.c]))})`).join(', ') + '.', 'sys');
   } else if (d <= TEACHING_LAST && dow(d) >= 5) log('Вихідний. Пар немає, але дедлайни про це не знають.', 'sys');
   S.courses.forEach((c) => {
     if (!c.done && !c.failed && c.due >= d && c.due - d <= 3) {
@@ -719,11 +749,11 @@ const RAND = [
   { id: 'notes', w: 3, cond: () => zone() === 'podil' && S.day >= 2 },
   { id: 'mom', w: 3, cond: () => S.day >= 4 && S.battery > 0 && (S.flags.lastMom ?? -99) <= S.day - 21 },
   { id: 'card', w: 2, once: true, cond: () => zone() === 'podil' },
-  { id: 'cat', w: 3, cond: () => ['yard', 'korpus', 'kontrakt'].includes(S.loc) },
+  { id: 'cat', w: 3, cond: () => ['yard', 'kontrakt'].includes(S.loc) || isBuilding(S.loc) },
   { id: 'party', w: 2, cond: () => S.day >= 2 && S.day <= TEACHING_LAST && S.t < 1140 && S.battery > 0 && (S.flags.lastParty ?? -99) <= S.day - 14 },
   { id: 'cribs', w: 2, once: true, cond: () => zone() === 'podil' && S.day >= 80 && S.day <= LAST_DAY },
   { id: 'move', w: 2, once: true, cond: () => S.courses.some((c) => !c.done && !c.failed && c.due > S.day && c.due < TEACHING_LAST) },
-  { id: 'quiz', w: 2, cond: () => S.loc === 'korpus' && isTeachingDay(S.day) },
+  { id: 'quiz', w: 2, cond: () => isBuilding(S.loc) && isTeachingDay(S.day) && S.courses.some((c) => bldOf(c) === S.loc) },
   { id: 'erasmus', w: 2, once: true, cond: () => zone() === 'podil' },
   { id: 'viral', w: 1, once: true, cond: () => S.battery > 10 },
   { id: 'rain', w: 2, cond: () => ['yard', 'kontrakt'].includes(S.loc) },
@@ -750,7 +780,8 @@ function rollEvent() {
       S.daily['ev_' + e.id] = true;
       if (e.id === 'mom') S.flags.lastMom = S.day;
       const p = {};
-      if (e.id === 'notes' || e.id === 'cribs' || e.id === 'teacher' || e.id === 'quiz' || e.id === 'group') p.c = ri(0, S.courses.length - 1);
+      if (e.id === 'notes' || e.id === 'cribs' || e.id === 'teacher' || e.id === 'group') p.c = ri(0, S.courses.length - 1);
+      if (e.id === 'quiz') { const here = S.courses.map((c, i) => i).filter((i) => bldOf(S.courses[i]) === S.loc); p.c = pick(here); }
       if (e.id === 'move') p.c = S.courses.findIndex((c) => !c.done && !c.failed && c.due > S.day && c.due < TEACHING_LAST);
       pushEvent(e.id, p);
       return;
@@ -950,7 +981,7 @@ function pairActions() {
   todaySlots().forEach((sl, i) => {
     const key = `${S.day}-${i}`;
     const c = S.courses[sl.c];
-    if (!c || S.attended[key]) return;
+    if (!c || S.attended[key] || bldOf(c) !== S.loc) return;
     if (S.t >= sl.s - 90 && S.t <= sl.s + 20) {
       const late = S.t > sl.s;
       out.push({
@@ -994,7 +1025,7 @@ function examAction() {
   const ci = EXAM_DAYS[S.day];
   if (ci === undefined) return [];
   const c = C(ci);
-  if (c.exam !== null || S.t < 540 || S.t > examEnd()) return [];
+  if (c.exam !== null || S.t < 540 || S.t > examEnd() || bldOf(c) !== S.loc) return [];
   return [{
     label: `ІСПИТ: ${c.name}`, hint: S.t < examStart() ? `початок о ${hhmm(examStart())}` : 'вже почався, біжи!', danger: true,
     run: () => {
@@ -1093,15 +1124,15 @@ function locActions() {
     S.courses.forEach((c) => a.push({ label: `Вчити тут: ${c.short}`, hint: `1,5 год · світло є, але гамірно · знання ${Math.round(c.know)}%`, run: () => { advance(90); const gk = learn(c, 2.3); log(`Ти вчиш ${esc(c.short)} під гул генератора. Знання +${gk}.${fx({ energy: -7, stress: 2 })}`, 'good'); } }));
   }
 
-  if (L === 'korpus') {
+  if (isBuilding(L)) {
     a.push(...examAction());
     a.push(...pairActions());
-    const next = todaySlots().map((s, i) => ({ s, i })).find(({ s, i }) => !S.attended[`${S.day}-${i}`] && s.s > t + 90);
-    if (next) a.push({ label: 'Почекати до наступної пари', hint: `пара о ${hhmm(next.s.s)}`, run: () => { advance(next.s.s - 60 - t); log('Ти сидиш на підвіконні і дивишся, як повз пролітають студенти.', 'sys'); } });
+    const next = todaySlots().map((s, i) => ({ s, i })).find(({ s, i }) => !S.attended[`${S.day}-${i}`] && s.s > t + 90 && S.courses[s.c] && bldOf(S.courses[s.c]) === L);
+    if (next) a.push({ label: 'Почекати до наступної пари', hint: `пара о ${hhmm(next.s.s)} тут`, run: () => { advance(next.s.s - 60 - t); log('Ти сидиш на підвіконні і дивишся, як повз пролітають студенти.', 'sys'); } });
     if (isSelfStudy(S.day) && dw < 5 && t >= 600 && t <= 960) {
-      S.courses.forEach((c, i) => { if (c.midMissed) a.push({ label: `Перескласти контрольну: ${c.short}`, hint: '1 год · максимум 10 балів', danger: true, run: () => { advance(60); pushEvent('midterm', { c: i, retake: true }, true); } }); });
+      S.courses.forEach((c, i) => { if (c.midMissed && bldOf(c) === L) a.push({ label: `Перескласти контрольну: ${c.short}`, hint: '1 год · максимум 10 балів', danger: true, run: () => { advance(60); pushEvent('midterm', { c: i, retake: true }, true); } }); });
     }
-    a.push({ label: 'Сходити в деканат', hint: '20 хв', run: () => { advance(20); log(pick(['У деканаті тобі кажуть, що все є в силабусі. І на сайті. І в Moodle.', 'Методистка дивиться на тебе з теплим співчуттям. «Перший курс?» — «Так». — «Тримайтеся.»', 'Ти дізнаєшся, що довідку треба замовляти онлайн. Йшов пішки даремно.']), 'sys'); } });
+    if (L === FACULTIES[S.fac].dean) a.push({ label: 'Сходити в деканат', hint: '20 хв', run: () => { advance(20); log(pick(['У деканаті тобі кажуть, що все є в силабусі. І на сайті. І в Moodle.', 'Методистка дивиться на тебе з теплим співчуттям. «Перший курс?» — «Так». — «Тримайтеся.»', 'Ти дізнаєшся, що довідку треба замовляти онлайн. Йшов пішки даремно.']), 'sys'); } });
   }
 
   if (L === 'library') {
@@ -1122,7 +1153,7 @@ function locActions() {
   if (L === 'yard') {
     a.push({ label: 'Потусити біля сонячного годинника', hint: '1 год · +репутація', run: () => { advance(60); log(`${pick(['Ви обговорюєте, чий САЗ був болючішим.', 'Хтось розповідає легенду про привида спудея XVII століття, який досі шукає свою залікову.', 'Ти знайомишся з людьми з ФСНСТ. Вони вже провели про тебе опитування.'])}${fx({ rep: 4, stress: -7 })}`, 'good'); } });
     if (!S.flags.org && S.day >= 1) a.push({ label: 'Підійти до столиків студорганізацій', hint: 'вибрати, куди долучитися', run: () => { advance(30); pushEvent('orgs', {}, true); } });
-    if (S.day === CONCERT_DAY && t >= 1020 && t <= 1200 && !S.flags.concert) a.push({ label: 'Благодійний концерт в актовій залі', hint: '2,5 год · вхід — донат 100 грн', danger: true, disabled: S.money < 100, run: () => { S.flags.concert = true; S.money -= 100; S.cnt.donated += 100; advance(150); tryAch('concert'); log(`Студентські гурти, стендап від ФСНСТ, хор, що співає щедрівки, і банка на дрони, яка закривається просто під час виступу. Ти стоїш серед сотень могилянців і відчуваєш: ти тут ${g('свій', 'своя')}.${fx({ rep: 12, stress: -15, energy: -8 })}`, 'good'); } });
+    if (S.day === CONCERT_DAY && t >= 1020 && t <= 1200 && !S.flags.concert) a.push({ label: 'Благодійний концерт у КМЦ', hint: '2,5 год · вхід — донат 100 грн', danger: true, disabled: S.money < 100, run: () => { S.flags.concert = true; S.money -= 100; S.cnt.donated += 100; advance(150); tryAch('concert'); log(`Студентські гурти, стендап від ФСНСТ, хор, що співає щедрівки, і банка на дрони, яка закривається просто під час виступу. Ти стоїш серед сотень могилянців і відчуваєш: ти тут ${g('свій', 'своя')}.${fx({ rep: 12, stress: -15, energy: -8 })}`, 'good'); } });
     if (S.flags.org === 'cinema' && dw === 2 && t >= 1080 && t <= 1200 && !S.daily.cinema) a.push({ label: 'Кінопоказ кіноклубу', hint: '2 год · −нерви', run: () => { S.daily.cinema = true; advance(120); log(`Показують українське авторське кіно, потім — обговорення до хрипоти.${fx({ stress: -25, rep: 3 })}`, 'good'); } });
     if (S.flags.org === 'vol' && t >= 900 && t <= 1140 && !S.daily.vol) a.push({ label: 'Волонтерити в хабі', hint: '1,5 год · пакування посилок', run: () => { S.daily.vol = true; advance(90); log(`Ви пакуєте аптечки, теплі шкарпетки й смаколики для військових. Руки зайняті — голова відпочиває.${fx({ rep: 4, stress: -10, energy: -8 })}`, 'good'); } });
     if (S.flags.org === 'sk' && dw === 1 && t >= 1020 && t <= 1140 && !S.daily.sk) a.push({ label: 'Засідання колегіуму', hint: '1,5 год', run: () => { S.daily.sk = true; advance(90); log(`Дві години обговорюєте, якого кольору мають бути наліпки. Але ще й важливі речі — укриття, розклад, стипендії.${fx({ rep: 5, stress: 4 })}`); } });
@@ -1167,7 +1198,7 @@ function locActions() {
 function travelActions() {
   const here = LOC[S.loc];
   const out = [];
-  for (const k of LOC_ORDER) {
+  for (const k of myBuildings().concat(LOC_ORDER)) {
     if (k === S.loc) continue;
     const d = LOC[k];
     const cross = d.zone !== here.zone;
@@ -1296,7 +1327,7 @@ function autoStep() {
   // дорога на пару
   if (np) {
     const travel = z === 'podil' ? 10 : 50;
-    if (L !== 'korpus' && np.s - t <= 60 + travel) return goTo('korpus');
+    if (L !== bldOf(S.courses[np.c]) && np.s - t <= 60 + travel) return goTo(bldOf(S.courses[np.c]));
   }
 
   // робота
@@ -1313,7 +1344,7 @@ function autoStep() {
     const tg = autoStudyTarget(plan);
     const here = A(tg.re);
     const canHere = L === 'library' || L === 'punkt' || (L === 'dorm' && (lightHome || S.battery >= 30));
-    const travelT = L === 'korpus' ? 0 : z === 'podil' ? 10 : 50;
+    const travelT = np && L === bldOf(S.courses[np.c]) ? 0 : z === 'podil' ? 10 : 50;
     const room = np ? np.s - t >= tg.mins + travelT + 20 : true;
     if (here && canHere && room) { S.daily.autoStudy = (S.daily.autoStudy || 0) + tg.mins; return here; }
     if (z === 'podil' && L !== 'library' && isOpen('library', t + 10) && t < 1170 && (!np || np.s - t >= 120)) return goTo('library');
@@ -1334,8 +1365,11 @@ function autoStep() {
   }
 
   // чекати або додому
-  if (L === 'korpus') { const w = A(/^Почекати/); if (w) return w; }
-  if (np) return L === 'korpus' ? A(/^Сходити в деканат/) : null;
+  if (isBuilding(L)) { const w = A(/^Почекати/); if (w) return w; }
+  if (np) {
+    if (np && L !== bldOf(S.courses[np.c]) && z === 'podil') return goTo(bldOf(S.courses[np.c]));
+    return A(/^Сходити в деканат/) || A(/^Потусити/) || null;
+  }
   if (z === 'podil') return goTo('dorm');
   if (L !== 'dorm') return goTo('dorm');
   if (t >= 1260) return A(/^Лягти спати/);
@@ -1457,7 +1491,7 @@ function render() {
   renderSide();
   renderLog();
   const q0 = S.queue[0];
-  renderPhoto(S.over ? 'korpus' : q0 && (METRO_EVENTS.includes(q0.id) || (q0.id === 'alert' && q0.p.metro)) ? 'metro' : S.loc);
+  renderPhoto(S.over ? 'old' : q0 && (METRO_EVENTS.includes(q0.id) || (q0.id === 'alert' && q0.p.metro)) ? 'metro' : S.loc);
   if (S.over) return renderEnding();
   const sc = $('#scene');
   let html = '';
@@ -1536,7 +1570,7 @@ function todayHtml() {
   if (ex !== undefined) {
     const c = C(ex);
     const st = c.exam !== null ? (c.missed || c.nodopusk ? 'провалено' : `складено: ${c.exam}/40`) : '';
-    li.push(`<li class="${c.exam === null ? 'next exam' : 'done'}"><b>${hhmm(examStart())}</b> ІСПИТ: ${esc(c.short)} · Корпус 1${st ? ` — ${st}` : ''}</li>`);
+    li.push(`<li class="${c.exam === null ? 'next exam' : 'done'}"><b>${hhmm(examStart())}</b> ІСПИТ: ${esc(c.short)} · ${bldShort(bldOf(c))}${st ? ` — ${st}` : ''}</li>`);
   }
   const slots = todaySlots();
   if (d >= 1 && d <= TEACHING_LAST && dow(d) >= 5 && !isSelfStudy(d)) li.push('<li class="muted">Вихідний, пар немає</li>');
@@ -1550,7 +1584,7 @@ function todayHtml() {
       const missed = !went && t > sl.s + 20;
       let cls = went ? 'done' : missed ? 'missed' : '';
       if (!went && !missed && !nextMarked) { cls = 'next'; nextMarked = true; }
-      li.push(`<li class="${cls}"><b>${hhmm(sl.s)}</b> ${esc(c.short)} · ${sl.k === 'lec' ? 'лекція' : 'семінар'}${went ? ' ✓' : missed ? ' — пропущено' : ''}</li>`);
+      li.push(`<li class="${cls}"><b>${hhmm(sl.s)}</b> ${esc(c.short)} · ${sl.k === 'lec' ? 'лекція' : 'семінар'} · ${bldShort(bldOf(c))}${went ? ' ✓' : missed ? ' — пропущено' : ''}</li>`);
     });
   }
   S.courses.forEach((c) => {
@@ -1724,7 +1758,7 @@ function renderEnding() {
 // ───────────────────────── старт ─────────────────────────
 function startScreen() {
   S = null;
-  renderPhoto('korpus');
+  renderPhoto('old');
   document.body.classList.add('starting');
   $('#log').classList.remove('hidden');
   $('#side').innerHTML = `<div class="who">Ласкаво просимо</div><p class="muted">Тут з’являться твої стати, курси і рюкзак.</p>

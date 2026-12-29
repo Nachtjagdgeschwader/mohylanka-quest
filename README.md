@@ -1,6 +1,6 @@
 # Могилянка: семестр виживання
 
-Текстовий квест про першокурсника НаУКМА взимку 2026–2027: пари в Староакадемічному корпусі, САЗ, що падає опівночі, дедлайни, Харьок, Поділ, тривоги, графіки відключень, безкоштовне метро і сесія.
+Текстовий квест про першокурсника НаУКМА взимку 2026–2027: пари в навчальних корпусах на Подолі, САЗ, що падає опівночі, дедлайни, Харьок, Поділ, тривоги, графіки відключень, безкоштовне метро і сесія.
 
 Гра написана на чистому HTML/CSS/JS, без залежностей і збірки. Прогрес зберігається в `localStorage` браузера.
 
@@ -27,6 +27,7 @@
 ## Механіка коротко
 
 - Весняний семестр НаУКМА 2026–2027 за офіційним академічним календарем: 18 січня – 2 травня 2027 (15 тижнів, 8–14 березня — тиждень самостійної роботи), сесія 3–15 травня. Іспити 4, 6, 10, 12 і 14 травня.
+- Корпуси — як у реальному розподілі аудиторій НаУКМА: ФІ — корпус 1, ФГН — 3 і 1, ФПрН — 2, ФЕН — 6, ФСНСТ — 4, ФПвН — 4 і 9, англійська — 7, психологія — 8. Академічне письмо — корпус 3. Староакадемічний корпус для пар бакалаврів майже не використовують. Для корпусів 2, 4, 6–9 вільних фото на Wikimedia Commons немає, тож там фото не показується.
 - П’ять курсів: «Академічне письмо», два профільні курси факультету, англійська і вибірковий. 10 пар на тиждень за розкладом із реальним часом пар (10:00, 11:40, 13:30, 15:00).
 - Бали за семестр (до 60): участь на парах (до 25) + контрольна в тиждень 1–5 березня (до 15, пропущену можна перескласти в тиждень самостійної) + письмове завдання з дедлайном (до 20). Менше 20 — недопуск.
 - Іспит (до 40) залежить від знань, енергії й нервів. Разом ≥ 60 — курс зараховано (шкала A–F). Знання поступово забуваються.
@@ -55,8 +56,10 @@
 
 | Локація | Файл | Автор | Ліцензія |
 |---|---|---|---|
-| Корпус 1 | [Kyiv-Mohyla Academy old academic building 2020.jpg](https://commons.wikimedia.org/wiki/File:Kyiv-Mohyla_Academy_old_academic_building_2020.jpg) | Anntinomy | CC BY-SA 4.0 |
-| Бібліотека | [Harvard Library of Early Ukrainian Literature in NaUKMA library.jpg](https://commons.wikimedia.org/wiki/File:Harvard_Library_of_Early_Ukrainian_Literature_in_NaUKMA_library.jpg) | Anntinomy | CC BY-SA 4.0 |
+| Корпус 1 | [!mohyla N1 01.JPG](https://commons.wikimedia.org/wiki/File:!mohyla_N1_01.JPG) | Thez | CC BY-SA 4.0 |
+| Корпус 3 | [Academy in Kiev.JPG](https://commons.wikimedia.org/wiki/File:Academy_in_Kiev.JPG) | Роман Днепр | CC BY-SA 3.0 |
+| Стартовий і фінальний екрани | [Kyiv-Mohyla Academy old academic building 2020.jpg](https://commons.wikimedia.org/wiki/File:Kyiv-Mohyla_Academy_old_academic_building_2020.jpg) | Anntinomy | CC BY-SA 4.0 |
+| Бібліотека | [Kyiv-Mohyla Academy reading hall.jpg](https://commons.wikimedia.org/wiki/File:Kyiv-Mohyla_Academy_reading_hall.jpg) | Anntinomy | CC BY-SA 4.0 |
 | Їдальня | [Комплекс споруд Києво-Могилянської академії 01.jpg](https://commons.wikimedia.org/wiki/File:Комплекс_споруд_Києво-Могилянської_академії_01.jpg) | Сарапулов | CC BY-SA 4.0 |
 | Двір | [Holy spirit church sundial kyiv 2022.jpg](https://commons.wikimedia.org/wiki/File:Holy_spirit_church_sundial_kyiv_2022.jpg) | Anntinomy | CC BY-SA 4.0 |
 | Контрактова | [Kontractova square, Kyiv, Ukraine.jpg](https://commons.wikimedia.org/wiki/File:Kontractova_square,_Kyiv,_Ukraine.jpg) | Maksym Kozlenko | CC BY-SA 4.0 |
