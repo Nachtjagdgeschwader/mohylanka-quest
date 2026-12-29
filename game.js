@@ -1627,6 +1627,15 @@ function renderSide() {
   }
 }
 
+// У режимі звичайної прокрутки (планшети, телефони) після дії показуємо кінець журналу і нові варіанти.
+function focusScene() {
+  const sc = $('#scene');
+  if (!sc || getComputedStyle(sc).overflowY === 'auto') return;
+  const top = sc.getBoundingClientRect().top + window.scrollY;
+  const sideH = window.innerWidth <= 860 ? ($('#side').offsetHeight || 0) : 0;
+  window.scrollTo({ top: Math.max(0, top - sideH - Math.min(220, window.innerHeight * 0.3)), behavior: 'smooth' });
+}
+
 function choose(i) {
   const q = S.queue[0];
   if (!q) return;
@@ -1637,13 +1646,15 @@ function choose(i) {
   log(`<b>${esc(ev.title)}:</b> ${esc(ch.label)}`, 'choice');
   ch.act(q.p);
   post(false);
+  focusScene();
 }
 function doAction(x) {
   if (x.disabled) return;
-  if (x.meta) { x.run(); if (!S.auto) { save(); render(); } return; }
+  if (x.meta) { x.run(); if (!S.auto) { save(); render(); } focusScene(); return; }
   if (!x.go) log(`→ ${esc(x.label)}`, 'choice');
   x.run();
   post(x.inv ? false : x.go ? 'go' : true);
+  focusScene();
 }
 
 // ───────────────────────── фінал ─────────────────────────
